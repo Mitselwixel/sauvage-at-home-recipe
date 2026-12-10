@@ -8,6 +8,8 @@ Safety: patch-test on the inner elbow and wait 24 hours; stop if it stings or re
 
 
 def main():
+    # Gate: entry text must stay within the 1-1000 character limit.
+    assert 1 <= len(TEXT) <= 1000, f"entry length {len(TEXT)} outside 1-1000"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
